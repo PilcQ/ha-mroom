@@ -67,6 +67,9 @@
           },
           "join_url": {
             "name": "Join the queue"
+          },
+          "next_opening": {
+            "name": "Next opening"
           }
         }
       },

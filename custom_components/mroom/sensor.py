@@ -151,7 +151,12 @@ class MroomShopSensor(MroomShopEntity, SensorEntity):
             if _wait_time(shop) is not None
             else None,
             "join_url": JOIN_URL.format(shop_id=shop.id),
+            "next_opening": _iso(shop.next_opening(dt_util.utcnow())),
         }
+
+
+def _iso(value: datetime | None) -> str | None:
+    return value.isoformat() if value else None
 
 
 class MroomShortestQueueSensor(MroomHubEntity, SensorEntity):

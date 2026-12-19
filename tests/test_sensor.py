@@ -32,6 +32,8 @@ async def test_midday(hass: HomeAssistant, setup_integration: MockConfigEntry) -
     assert wait.attributes["unit_of_measurement"] == "min"
     assert wait.attributes["join_url"] == "https://my.mroom.com/barbershop/72"
     assert wait.attributes["barber"]
+    # Open now, so the next opening is Monday morning.
+    assert wait.attributes["next_opening"] == "2026-12-21T10:00:00+02:00"
     assert hass.states.get(f"sensor.{R}_in_queue").state == "7"
     assert hass.states.get(f"sensor.{R}_being_served").state == "2"
     assert hass.states.get(f"sensor.{R}_barbers_working").state == "2"
@@ -104,6 +106,8 @@ async def test_closed_slow_polling(
     # Sunday: Riihimäki is closed all day.
     assert hass.states.get(f"sensor.{R}_opens_today").state == STATE_UNKNOWN
     assert setup_integration.runtime_data.update_interval == UPDATE_INTERVAL_CLOSED
+    wait = hass.states.get(f"sensor.{R}_wait_time")
+    assert wait.attributes["next_opening"] == "2026-12-21T10:00:00+02:00"
 
 
 async def test_update_failed(

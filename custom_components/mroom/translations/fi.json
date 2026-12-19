@@ -67,6 +67,9 @@
           },
           "join_url": {
             "name": "Liity jonoon"
+          },
+          "next_opening": {
+            "name": "Aukeaa seuraavaksi"
           }
         }
       },
