@@ -2,20 +2,20 @@
   "config": {
     "step": {
       "user": {
-        "title": "Choose barbershops",
-        "description": "Choose the M Room barbershops you want to follow. The shortest queue is picked from these.",
+        "title": "Choose M Room shops",
+        "description": "Choose the M Room shops you want to follow. The shortest queue is picked from these.",
         "data": {
-          "shops": "Barbershops"
+          "shops": "M Room shops"
         },
         "data_description": {
           "shops": "One or more shops. Each gets its own device with the wait time, queue, barbers and opening hours."
         }
       },
       "reconfigure": {
-        "title": "Change barbershops",
+        "title": "Change M Room shops",
         "description": "Shops you keep keep their entities. Removed shops are deleted.",
         "data": {
-          "shops": "Barbershops"
+          "shops": "M Room shops"
         },
         "data_description": {
           "shops": "One or more shops. Each gets its own device with the wait time, queue, barbers and opening hours."
@@ -23,14 +23,14 @@
       }
     },
     "error": {
-      "no_shops": "Choose at least one barbershop."
+      "no_shops": "Choose at least one M Room shop."
     },
     "abort": {
       "already_configured": "M Room is already set up. Change the shops with Reconfigure.",
       "single_instance_allowed": "M Room is already set up. Change the shops with Reconfigure.",
       "cannot_connect": "Could not fetch the shop list from M Room. Try again later.",
       "unknown": "Unexpected error. See the logs.",
-      "reconfigure_successful": "The barbershops were changed."
+      "reconfigure_successful": "The M Room shops were changed."
     }
   },
   "entity": {
@@ -44,7 +44,7 @@
     },
     "button": {
       "visited": {
-        "name": "I visited the barber"
+        "name": "I visited M Room"
       }
     },
     "date": {
@@ -132,12 +132,34 @@
             "name": "Shop"
           }
         }
+      },
+      "distance": {
+        "name": "Distance",
+        "state_attributes": {
+          "measured_from": {
+            "name": "Measured from"
+          }
+        }
       }
     }
   },
   "exceptions": {
     "update_failed": {
       "message": "Could not update the M Room queue data: {error}"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Distance",
+        "description": "Choose where the distance to the M Room shops is measured from. Choose a person or a phone to update the distance as you move.",
+        "data": {
+          "distance_from": "Measure distance from"
+        },
+        "data_description": {
+          "distance_from": "Home zone by default. If you choose a person or device tracker, the distance is measured from its location and updates as it moves. When its location is not known, home is used."
+        }
+      }
     }
   }
 }

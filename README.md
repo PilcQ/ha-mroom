@@ -34,9 +34,10 @@ M Room on ajanvaraukseton parturiketju, jonka jonotilanteen voi katsoa [My M Roo
 - partureita töissä
 - jonon tila: avoin, täynnä tai suljettu
 - auki ja sulkeutuu pian
-- aukeaa ja sulkeutuu tänään
+- aukeaa ja sulkeutuu tänään, ja milloin suljettu liike aukeaa seuraavaksi
+- **etäisyys liikkeeseen** kotoa tai valitsemasi henkilön sijainnista
 - **Lyhin jono**: valitsemistasi liikkeistä se, jossa odotus on nyt lyhin
-- **Kävin parturissa** -painike ja **Edellinen käynti** -päivämäärä parturimuistutuksia varten
+- **Kävin M Roomissa** -painike ja **Edellinen käynti** -päivämäärä parturimuistutuksia varten
 - valmis dashboard-kortti, joka tulee integraation mukana
 
 Tiedot päivittyvät minuutin välein, kun jokin valituista liikkeistä on auki tai aukeamassa, ja muulloin vartin välein.
@@ -64,6 +65,15 @@ Tiedot päivittyvät minuutin välein, kun jokin valituista liikkeistä on auki 
 
 Liikkeitä voi vaihtaa myöhemmin kohdasta **Määritä uudelleen**. Säilytettävien liikkeiden entiteetit pysyvät ennallaan.
 
+### Etäisyys: kotoa vai henkilön sijainnista
+
+Etäisyys mitataan oletuksena kotoa (Home Assistantin kotialue). Kohdasta **Asetukset → Laitteet ja palvelut → M Room → ⚙️ Asetukset** voit valita henkilön tai laitteen seurannan (esim. puhelimen), jolloin etäisyys lasketaan sen sijainnista ja päivittyy, kun liikut.
+
+- Kun henkilön sijainti on tiedossa, etäisyys lasketaan siitä. Jos henkilö on jollain alueella (esim. Työ), käytetään alueen sijaintia.
+- Kun sijaintia ei saada (puhelin ei raportoi, tila tuntematon tai ei saatavilla), käytetään automaattisesti kotia. Kun sijainti palaa, etäisyys lasketaan taas henkilöstä.
+- Etäisyys-anturin attribuutti **Mitattu kohteesta** (`measured_from`) kertoo, kumpaa käytettiin.
+- Etäisyys on linnuntietä, ei ajomatka. Yksikkö seuraa Home Assistantin yksikköjärjestelmää (km tai mailit).
+
 ## Entiteetit
 
 Jokainen liike on oma laitteensa, esimerkiksi *M Room Riihimäki, Keskuskatu*:
@@ -78,7 +88,8 @@ Jokainen liike on oma laitteensa, esimerkiksi *M Room Riihimäki, Keskuskatu*:
 | Auki | päällä / pois | |
 | Sulkeutuu pian | päällä / pois | Päällä viimeiset 30 min ennen sulkemista. |
 | Aukeaa tänään, Sulkeutuu tänään | 10.00, 18.00 | Tyhjä, jos liike on tänään kiinni. |
-| Aukeaa seuraavaksi | ma 10.00 | Oletuksena pois käytöstä. |
+| Aukeaa seuraavaksi | ma 10.00 | Oletuksena pois käytöstä. Sama tieto on myös Odotusajan attribuuttina. |
+| Etäisyys | 12,9 km | Linnuntietä kotoa tai valitusta henkilöstä, ks. yllä. |
 
 Yhteisessä *M Room* -laitteessa:
 
@@ -86,14 +97,14 @@ Yhteisessä *M Room* -laitteessa:
 |---|---|
 | Lyhin jono | Liike, jossa odotus on nyt lyhin. Mukana vain liikkeet, joiden jono on avoin. |
 | Lyhin odotus | Lyhimmän jonon odotusaika minuutteina. |
-| Kävin parturissa | Painike, joka asettaa Edellisen käynnin tälle päivälle. |
+| Kävin M Roomissa | Painike, joka asettaa Edellisen käynnin tälle päivälle. |
 | Edellinen käynti | Päivämäärä, jonka voi myös asettaa käsin. Säilyy uudelleenkäynnistyksen yli. |
 
 ## Dashboard-kortti
 
-<img src="docs/images/mroom-card.png" alt="M Room -kortti: parturit allekkain, odotusajat vihreänä, keltaisena, punaisena ja harmaana" width="380" align="right">
+<img src="docs/images/mroom-card.png" alt="M Room -kortti: liikkeet allekkain, odotusajat vihreänä, keltaisena, punaisena ja harmaana" width="380" align="right">
 
-**M Room Card** tulee integraation mukana: kun integraatio on asennettu, kortti löytyy kojelaudan **Lisää kortti** -valikosta hakusanalla *M Room*. Erillistä asennusta tai resurssin lisäämistä ei tarvita. Kortti näyttää liikkeet allekkain, ja odotusaika näkyy isolla ja värikoodattuna: vihreä, keltainen, punainen tai harmaa, kun jono on täynnä tai liike on kiinni. Lyhin jono on merkitty, ja Liity jonoon -linkki avaa My M Roomin. Asetukset ja lähdekoodi löytyvät [ha-mroom-card](https://github.com/PilcQ/ha-mroom-card)-reposta.
+**M Room Card** tulee integraation mukana: kun integraatio on asennettu, kortti löytyy kojelaudan **Lisää kortti** -valikosta hakusanalla *M Room*. Erillistä asennusta tai resurssin lisäämistä ei tarvita. Kortti näyttää liikkeet allekkain, ja odotusaika näkyy isolla ja värikoodattuna: vihreä, keltainen, punainen tai harmaa, kun jono on täynnä tai liike on kiinni. Liikkeen nimen perässä näkyy etäisyys, ja suljetun liikkeen kohdalla lukee, milloin se aukeaa (esim. *Aukeaa ma 10.00*). Lyhin jono on merkitty, ja Liity jonoon -linkki avaa My M Roomin. Kortin tekstit näkyvät Home Assistant -profiilisi kielellä (suomi tai englanti), ja ajat ja luvut valitsemassasi muodossa. Asetukset ja lähdekoodi löytyvät [ha-mroom-card](https://github.com/PilcQ/ha-mroom-card)-reposta.
 
 ```yaml
 type: custom:mroom-card
@@ -105,11 +116,11 @@ Ilman korttia toimii myös tavallinen entiteettikortti:
 
 ```yaml
 type: entities
-title: Parturi
+title: M Room
 entities:
   - entity: sensor.m_room_shortest_queue
   - entity: sensor.m_room_shortest_wait
-  - entity: button.m_room_i_visited_the_barber
+  - entity: button.m_room_i_visited_m_room
   - entity: date.m_room_last_visit
 ```
 
@@ -122,7 +133,7 @@ Tuo pohja napista, valitse **Luo automaatio** ja täytä kentät. Ilmoitus lähe
 | Blueprint | Mitä se tekee | Asetukset | Tuo |
 |---|---|---|---|
 | **Nyt ei ole jonoa** ([tiedosto](blueprints/automation/mroom/no_queue.yaml)) | Ilmoittaa, kun odotus putoaa rajan alle ja olet lähellä, tai kun lähdet töistä ja jono on jo lyhyt. Ilmoitusta napauttamalla pääset liittymään jonoon. | Odotusaika (Lyhin odotus tai yksittäinen liike), raja (oletus 10 min), henkilö, lähellä-alueet (esim. Koti), työpaikan alue, hiljainen aika, laite | [![Tuo blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FPilcQ%2Fha-mroom%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fmroom%2Fno_queue.yaml) |
-| **Parturin aika** ([tiedosto](blueprints/automation/mroom/haircut_reminder.yaml)) | Muistuttaa, kun edellisestä käynnistä on kulunut valittu aika (oletus 5 viikkoa) ja jono on lyhyt. Ilmoituksen **Kävin parturissa** -napilla kuittaat käynnin. | Edellinen käynti, Kävin parturissa -painike, viikot, odotusaika, raja (oletus 20 min), kellonajat, laite | [![Tuo blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FPilcQ%2Fha-mroom%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fmroom%2Fhaircut_reminder.yaml) |
+| **Parturin aika** ([tiedosto](blueprints/automation/mroom/haircut_reminder.yaml)) | Muistuttaa, kun edellisestä käynnistä on kulunut valittu aika (oletus 5 viikkoa) ja jono on lyhyt. Ilmoituksen **Kävin M Roomissa** -napilla kuittaat käynnin. | Edellinen käynti, Kävin M Roomissa -painike, viikot, odotusaika, raja (oletus 20 min), kellonajat, laite | [![Tuo blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FPilcQ%2Fha-mroom%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fmroom%2Fhaircut_reminder.yaml) |
 
 Molemmat pysyvät hiljaa, kun arvo palaa uudelleenkäynnistyksen jälkeen tai on tuntematon. Parturin aika muistuttaa enintään kerran päivässä.
 
@@ -166,7 +177,9 @@ Tiedot tulevat samasta julkisesta rajapinnasta, jota [my.mroom.com](https://my.m
 
 ## In English
 
-Unofficial integration for M Room barbershops in Finland. Choose one or more shops in the setup. Each shop gets wait time, queue, barbers working, queue state, open, closing soon and today's opening hours. A shared device adds the shortest queue among your shops, an "I visited the barber" button and a "Last visit" date. No account is needed: the data comes from the public endpoint that my.mroom.com uses.
+Unofficial integration for M Room barbershops in Finland. Choose one or more shops in the setup. Each shop gets wait time, queue, barbers working, queue state, open, closing soon and today's opening hours. A shared device adds the shortest queue among your shops, an "I visited M Room" button and a "Last visit" date. No account is needed: the data comes from the public endpoint that my.mroom.com uses.
+
+Each shop also has a **Distance** sensor (straight line, in your unit system). By default it is measured from home. In the integration's options you can choose a person or device tracker instead: the distance then follows that location as it moves, and falls back to home whenever the location is not known. The `measured_from` attribute shows which one was used.
 
 ## Kehitys
 

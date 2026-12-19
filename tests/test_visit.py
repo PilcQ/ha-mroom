@@ -9,7 +9,7 @@ from pytest_homeassistant_custom_component.common import (
 )
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
-BUTTON = "button.m_room_i_visited_the_barber"
+BUTTON = "button.m_room_i_visited_m_room"
 DATE = "date.m_room_last_visit"
 
 

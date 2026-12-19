@@ -2,20 +2,20 @@
   "config": {
     "step": {
       "user": {
-        "title": "Valitse parturit",
+        "title": "Valitse M Room -liikkeet",
         "description": "Valitse M Room -liikkeet, joita haluat seurata. Lyhin jono valitaan näiden joukosta.",
         "data": {
-          "shops": "Parturit"
+          "shops": "M Room -liikkeet"
         },
         "data_description": {
           "shops": "Yksi tai useampi liike. Jokainen saa oman laitteen, jossa on odotusaika, jono, parturit ja aukioloajat."
         }
       },
       "reconfigure": {
-        "title": "Muuta partureita",
+        "title": "Muuta M Room -liikkeitä",
         "description": "Säilytettävien liikkeiden entiteetit säilyvät. Poistetut liikkeet poistetaan.",
         "data": {
-          "shops": "Parturit"
+          "shops": "M Room -liikkeet"
         },
         "data_description": {
           "shops": "Yksi tai useampi liike. Jokainen saa oman laitteen, jossa on odotusaika, jono, parturit ja aukioloajat."
@@ -23,14 +23,14 @@
       }
     },
     "error": {
-      "no_shops": "Valitse vähintään yksi parturi."
+      "no_shops": "Valitse vähintään yksi M Room -liike."
     },
     "abort": {
       "already_configured": "M Room on jo asennettu. Muuta liikkeitä kohdasta Määritä uudelleen.",
       "single_instance_allowed": "M Room on jo asennettu. Muuta liikkeitä kohdasta Määritä uudelleen.",
       "cannot_connect": "Liikelistaa ei saatu haettua M Roomilta. Yritä myöhemmin uudelleen.",
       "unknown": "Odottamaton virhe. Katso lokit.",
-      "reconfigure_successful": "Parturit vaihdettiin."
+      "reconfigure_successful": "M Room -liikkeet vaihdettiin."
     }
   },
   "entity": {
@@ -44,7 +44,7 @@
     },
     "button": {
       "visited": {
-        "name": "Kävin parturissa"
+        "name": "Kävin M Roomissa"
       }
     },
     "date": {
@@ -132,12 +132,34 @@
             "name": "Liike"
           }
         }
+      },
+      "distance": {
+        "name": "Etäisyys",
+        "state_attributes": {
+          "measured_from": {
+            "name": "Mitattu kohteesta"
+          }
+        }
       }
     }
   },
   "exceptions": {
     "update_failed": {
       "message": "M Roomin jonotietoja ei saatu päivitettyä: {error}"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Etäisyys",
+        "description": "Valitse, mistä etäisyys M Room -liikkeisiin mitataan. Kun valitset henkilön tai puhelimen, etäisyys päivittyy liikkuessasi.",
+        "data": {
+          "distance_from": "Mittaa etäisyys kohteesta"
+        },
+        "data_description": {
+          "distance_from": "Oletuksena kotialue. Jos valitset henkilön tai laitteen, etäisyys lasketaan sen sijainnista ja päivittyy liikkuessa. Jos sijaintia ei saada, käytetään kotia."
+        }
+      }
     }
   }
 }

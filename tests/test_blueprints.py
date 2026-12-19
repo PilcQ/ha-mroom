@@ -26,7 +26,7 @@ DEVICE_ACTION = re.compile(
 WAIT = "sensor.m_room_shortest_wait"
 PERSON = "person.jukka"
 LAST_VISIT = "date.m_room_last_visit"
-BUTTON = "button.m_room_i_visited_the_barber"
+BUTTON = "button.m_room_i_visited_m_room"
 
 
 def _phone_to_test_action(text: str) -> str:

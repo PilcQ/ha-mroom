@@ -5,9 +5,12 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    EntitySelector,
+    EntitySelectorConfig,
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
@@ -16,7 +19,7 @@ from homeassistant.helpers.selector import (
 import voluptuous as vol
 
 from .api import MroomApi, MroomError, Shop
-from .const import CONF_SHOPS, DOMAIN
+from .const import CONF_DISTANCE_FROM, CONF_SHOPS, DEFAULT_DISTANCE_FROM, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -110,3 +113,31 @@ class MroomConfigFlow(ConfigFlow, domain=DOMAIN):
         # The update listener reloads the entry.
         self.hass.config_entries.async_update_entry(entry, data=result)
         return self.async_abort(reason="reconfigure_successful")
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry) -> OptionsFlow:
+        """Return the options flow."""
+        return MroomOptionsFlow()
+
+
+class MroomOptionsFlow(OptionsFlow):
+    """Choose where distances are measured from."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Manage the options."""
+        if user_input is not None:
+            return self.async_create_entry(data=user_input)
+        current = self.config_entry.options.get(
+            CONF_DISTANCE_FROM, DEFAULT_DISTANCE_FROM
+        )
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_DISTANCE_FROM, default=current): EntitySelector(
+                    EntitySelectorConfig(domain=["zone", "person", "device_tracker"])
+                )
+            }
+        )
+        return self.async_show_form(step_id="init", data_schema=schema)

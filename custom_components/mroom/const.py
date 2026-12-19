@@ -9,6 +9,8 @@ from zoneinfo import ZoneInfo
 DOMAIN: Final = "mroom"
 
 CONF_SHOPS: Final = "shops"
+CONF_DISTANCE_FROM: Final = "distance_from"
+DEFAULT_DISTANCE_FROM: Final = "zone.home"
 
 API_URL: Final = "https://mcloud-backend-suomi.mroompos.com/pobs/"
 API_TIMEOUT: Final = 20
