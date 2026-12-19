@@ -1,0 +1,140 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Valitse parturit",
+        "description": "Valitse M Room -liikkeet, joita haluat seurata. Lyhin jono valitaan näiden joukosta.",
+        "data": {
+          "shops": "Parturit"
+        },
+        "data_description": {
+          "shops": "Yksi tai useampi liike. Jokainen saa oman laitteen, jossa on odotusaika, jono, parturit ja aukioloajat."
+        }
+      },
+      "reconfigure": {
+        "title": "Muuta partureita",
+        "description": "Säilytettävien liikkeiden entiteetit säilyvät. Poistetut liikkeet poistetaan.",
+        "data": {
+          "shops": "Parturit"
+        },
+        "data_description": {
+          "shops": "Yksi tai useampi liike. Jokainen saa oman laitteen, jossa on odotusaika, jono, parturit ja aukioloajat."
+        }
+      }
+    },
+    "error": {
+      "no_shops": "Valitse vähintään yksi parturi."
+    },
+    "abort": {
+      "already_configured": "M Room on jo asennettu. Muuta liikkeitä kohdasta Määritä uudelleen.",
+      "single_instance_allowed": "M Room on jo asennettu. Muuta liikkeitä kohdasta Määritä uudelleen.",
+      "cannot_connect": "Liikelistaa ei saatu haettua M Roomilta. Yritä myöhemmin uudelleen.",
+      "unknown": "Odottamaton virhe. Katso lokit.",
+      "reconfigure_successful": "Parturit vaihdettiin."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "open": {
+        "name": "Auki"
+      },
+      "closing_soon": {
+        "name": "Sulkeutuu pian"
+      }
+    },
+    "button": {
+      "visited": {
+        "name": "Kävin parturissa"
+      }
+    },
+    "date": {
+      "last_visit": {
+        "name": "Edellinen käynti"
+      }
+    },
+    "sensor": {
+      "wait_time": {
+        "name": "Odotusaika",
+        "state_attributes": {
+          "shop_id": {
+            "name": "Liikkeen tunnus"
+          },
+          "shop": {
+            "name": "Liike"
+          },
+          "barber": {
+            "name": "Parturi"
+          },
+          "join_url": {
+            "name": "Liity jonoon"
+          }
+        }
+      },
+      "clients_in_queue": {
+        "name": "Jonossa",
+        "unit_of_measurement": "asiakasta"
+      },
+      "clients_in_service": {
+        "name": "Palveltavana",
+        "unit_of_measurement": "asiakasta"
+      },
+      "barbers": {
+        "name": "Partureita töissä",
+        "unit_of_measurement": "parturia"
+      },
+      "queue_state": {
+        "name": "Jono",
+        "state": {
+          "open": "Avoin",
+          "full": "Täynnä",
+          "closed": "Suljettu"
+        }
+      },
+      "opens": {
+        "name": "Aukeaa tänään"
+      },
+      "closes": {
+        "name": "Sulkeutuu tänään"
+      },
+      "next_opening": {
+        "name": "Aukeaa seuraavaksi"
+      },
+      "shortest_queue": {
+        "name": "Lyhin jono",
+        "state_attributes": {
+          "shop_id": {
+            "name": "Liikkeen tunnus"
+          },
+          "wait_time": {
+            "name": "Odotusaika"
+          },
+          "clients_in_queue": {
+            "name": "Jonossa"
+          },
+          "barber": {
+            "name": "Parturi"
+          },
+          "join_url": {
+            "name": "Liity jonoon"
+          }
+        }
+      },
+      "shortest_wait": {
+        "name": "Lyhin odotus",
+        "state_attributes": {
+          "shop_id": {
+            "name": "Liikkeen tunnus"
+          },
+          "shop": {
+            "name": "Liike"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "M Roomin jonotietoja ei saatu päivitettyä: {error}"
+    }
+  }
+}

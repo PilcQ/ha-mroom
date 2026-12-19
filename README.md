@@ -1,0 +1,166 @@
+<p align="center">
+  <img src="custom_components/mroom/brand/icon@2x.png" alt="M Room" width="128">
+</p>
+
+<h1 align="center">M Room</h1>
+
+<p align="center">
+💈 Home Assistant -integraatio: M Room -parturien jonotilanne kotiin. Odotusaika, jono, parturit, aukioloajat ja lyhin jono valitsemistasi liikkeistä.<br>
+<em>M Room barbershop queue status for Home Assistant: wait time, queue, barbers, opening hours and the shortest queue among the shops you choose.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/PilcQ/ha-mroom/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/PilcQ/ha-mroom/validate.yml?branch=main&label=Validate&logo=github" alt="Validate"></a>
+  <a href="https://github.com/PilcQ/ha-mroom/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/PilcQ/ha-mroom/tests.yml?branch=main&label=Tests&logo=pytest" alt="Tests"></a>
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=PilcQ&repository=ha-mroom&category=integration"><img src="https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg?logo=home-assistant" alt="Marketplace"></a>
+  <a href="https://github.com/PilcQ/ha-mroom/releases"><img src="https://img.shields.io/github/v/release/PilcQ/ha-mroom?include_prereleases&label=release" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/PilcQ/ha-mroom" alt="License"></a>
+  <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home%20Assistant-2025.2%2B-41BDF5?logo=home-assistant" alt="Home Assistant"></a>
+  <a href="https://analytics.home-assistant.io/custom_integrations.json"><img src="https://img.shields.io/badge/dynamic/json?color=41BDF5&logo=home-assistant&label=installations&cacheSeconds=15600&url=https://analytics.home-assistant.io/custom_integrations.json&query=$.mroom.total" alt="Installations"></a>
+  <a href="https://github.com/PilcQ/ha-mroom/commits/main"><img src="https://img.shields.io/github/last-commit/PilcQ/ha-mroom" alt="Last commit"></a>
+  <a href="https://github.com/PilcQ/ha-mroom/issues"><img src="https://img.shields.io/github/issues/PilcQ/ha-mroom" alt="Issues"></a>
+  <a href="https://github.com/PilcQ/ha-mroom/stargazers"><img src="https://img.shields.io/github/stars/PilcQ/ha-mroom?style=flat" alt="Stars"></a>
+  <a href="https://www.buymeacoffee.com/pilcq"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-pilcq-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+</p>
+
+> Epävirallinen integraatio. Ei M Roomin tekemä eikä tukema.
+
+## Mitä integraatio tekee
+
+M Room on ajanvaraukseton parturiketju, jonka jonotilanteen voi katsoa [My M Room](https://my.mroom.com/) -palvelusta kirjautumatta. Integraatio hakee kaikkien liikkeiden tilanteen yhdellä pyynnöllä ja näyttää valitsemasi liikkeet Home Assistantissa:
+
+- arvioitu odotusaika minuutteina
+- jonossa ja palveltavana olevat asiakkaat
+- partureita töissä
+- jonon tila: avoin, täynnä tai suljettu
+- auki ja sulkeutuu pian
+- aukeaa ja sulkeutuu tänään
+- **Lyhin jono**: valitsemistasi liikkeistä se, jossa odotus on nyt lyhin
+- **Kävin parturissa** -painike ja **Edellinen käynti** -päivämäärä parturimuistutuksia varten
+
+Tiedot päivittyvät minuutin välein, kun jokin valituista liikkeistä on auki tai aukeamassa, ja muulloin vartin välein.
+
+## Asennus
+
+### Marketplace (suositeltu)
+
+[![Avaa Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=PilcQ&repository=ha-mroom&category=integration)
+
+1. Avaa yllä oleva linkki tai mene **Asetukset → Marketplace** ja lisää `https://github.com/PilcQ/ha-mroom` omaksi repoksi (tyyppi: Integraatio).
+2. Asenna **M Room** ja käynnistä Home Assistant uudelleen.
+
+### Käsin
+
+1. Lataa `mroom.zip` [uusimmasta julkaisusta](https://github.com/PilcQ/ha-mroom/releases/latest).
+2. Pura se kansioon `config/custom_components/mroom/`.
+3. Käynnistä Home Assistant uudelleen.
+
+## Käyttöönotto
+
+[![Lisää integraatio](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=mroom)
+
+**Asetukset → Laitteet ja palvelut → Lisää integraatio → M Room**, ja valitse yksi tai useampi liike. Tunnuksia ei tarvita.
+
+Liikkeitä voi vaihtaa myöhemmin kohdasta **Määritä uudelleen**. Säilytettävien liikkeiden entiteetit pysyvät ennallaan.
+
+## Entiteetit
+
+Jokainen liike on oma laitteensa, esimerkiksi *M Room Riihimäki, Keskuskatu*:
+
+| Entiteetti | Esimerkki | Huomio |
+|---|---|---|
+| Odotusaika | 15 min | Tyhjä, kun jono on täynnä tai suljettu. Attribuuteissa parturi ja jonoon liittymisen linkki. |
+| Jonossa | 2 asiakasta | |
+| Palveltavana | 3 asiakasta | |
+| Partureita töissä | 3 parturia | |
+| Jono | Avoin / Täynnä / Suljettu | Täynnä tarkoittaa, ettei jonoon oteta enää uusia. Näin käy yleensä 20–60 min ennen sulkemista. |
+| Auki | päällä / pois | |
+| Sulkeutuu pian | päällä / pois | Päällä viimeiset 30 min ennen sulkemista. |
+| Aukeaa tänään, Sulkeutuu tänään | 10.00, 18.00 | Tyhjä, jos liike on tänään kiinni. |
+| Aukeaa seuraavaksi | ma 10.00 | Oletuksena pois käytöstä. |
+
+Yhteisessä *M Room* -laitteessa:
+
+| Entiteetti | Kuvaus |
+|---|---|
+| Lyhin jono | Liike, jossa odotus on nyt lyhin. Mukana vain liikkeet, joiden jono on avoin. |
+| Lyhin odotus | Lyhimmän jonon odotusaika minuutteina. |
+| Kävin parturissa | Painike, joka asettaa Edellisen käynnin tälle päivälle. |
+| Edellinen käynti | Päivämäärä, jonka voi myös asettaa käsin. Säilyy uudelleenkäynnistyksen yli. |
+
+## Dashboard-kortti
+
+Oma kortti (liikkeet allekkain, odotusaika isolla ja värikoodattuna) tulee erilliseen repoon. Sitä odotellessa toimii tavallinen kortti:
+
+```yaml
+type: entities
+title: Parturi
+entities:
+  - entity: sensor.m_room_shortest_queue
+  - entity: sensor.m_room_shortest_wait
+  - entity: sensor.m_room_riihimaki_keskuskatu_wait_time
+  - entity: sensor.m_room_hyvinkaa_uudenmaankatu_wait_time
+  - entity: button.m_room_i_visited_the_barber
+  - entity: date.m_room_last_visit
+```
+
+## Esimerkkiautomaatio
+
+Ilmoitus, kun lyhin odotus putoaa alle 10 minuuttiin:
+
+```yaml
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.m_room_shortest_wait
+    below: 10
+conditions:
+  - condition: template
+    value_template: "{{ trigger.from_state.state not in ['unknown', 'unavailable'] }}"
+actions:
+  - action: notify.notify
+    data:
+      title: Nyt ei ole jonoa
+      message: >-
+        {{ states('sensor.m_room_shortest_queue') }}: odotus
+        {{ states('sensor.m_room_shortest_wait') }} min
+```
+
+Valmiit blueprintit (*Nyt ei ole jonoa* ja *Parturin aika*) tulevat seuraavaan versioon.
+
+## Tietolähde ja lisenssi
+
+Tiedot tulevat samasta julkisesta rajapinnasta, jota [my.mroom.com](https://my.mroom.com/) käyttää jonotilanteen näyttämiseen ilman kirjautumista. Integraatio hakee kaikki liikkeet yhdellä pyynnöllä enintään kerran minuutissa. Tiedot kuuluvat M Roomille. Integraatio ei ole M Roomin tekemä eikä tukema.
+
+## Vianetsintä
+
+- **Odotusaika on tyhjä**: jono on täynnä tai liike on kiinni. Katso *Jono*-entiteetti.
+- **Entiteetit ovat poissa käytöstä**: rajapinta ei vastaa. Integraatio yrittää uudelleen automaattisesti.
+- Lisää lokitusta: `logger: logs: custom_components.mroom: debug`
+- Diagnostiikkatiedot eivät sisällä valitsemiasi liikkeitä eivätkä sijainteja.
+
+## Poistaminen
+
+**Asetukset → Laitteet ja palvelut → M Room → ⋮ → Poista**, ja sen jälkeen poista integraatio Marketplacesta.
+
+## In English
+
+Unofficial integration for M Room barbershops in Finland. Choose one or more shops in the setup. Each shop gets wait time, queue, barbers working, queue state, open, closing soon and today's opening hours. A shared device adds the shortest queue among your shops, an "I visited the barber" button and a "Last visit" date. No account is needed: the data comes from the public endpoint that my.mroom.com uses.
+
+## Kehitys
+
+```bash
+pip install -r requirements_test.txt
+pytest
+```
+
+Testit käyttävät tallennettuja vastauksia, eivätkä ne tee verkkokutsuja.
+
+## Tuki
+
+Jos löydät virheen tai sinulla on idea, avaa [issue](https://github.com/PilcQ/ha-mroom/issues). Jos integraatio on sinulle hyödyllinen, voit tarjota kahvit:
+
+<a href="https://www.buymeacoffee.com/pilcq"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-pilcq-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+
+## Lisenssi
+
+Koodi: [MIT](LICENSE). Jonotiedot kuuluvat M Roomille.

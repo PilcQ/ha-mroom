@@ -1,0 +1,140 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose barbershops",
+        "description": "Choose the M Room barbershops you want to follow. The shortest queue is picked from these.",
+        "data": {
+          "shops": "Barbershops"
+        },
+        "data_description": {
+          "shops": "One or more shops. Each gets its own device with the wait time, queue, barbers and opening hours."
+        }
+      },
+      "reconfigure": {
+        "title": "Change barbershops",
+        "description": "Shops you keep keep their entities. Removed shops are deleted.",
+        "data": {
+          "shops": "Barbershops"
+        },
+        "data_description": {
+          "shops": "One or more shops. Each gets its own device with the wait time, queue, barbers and opening hours."
+        }
+      }
+    },
+    "error": {
+      "no_shops": "Choose at least one barbershop."
+    },
+    "abort": {
+      "already_configured": "M Room is already set up. Change the shops with Reconfigure.",
+      "single_instance_allowed": "M Room is already set up. Change the shops with Reconfigure.",
+      "cannot_connect": "Could not fetch the shop list from M Room. Try again later.",
+      "unknown": "Unexpected error. See the logs.",
+      "reconfigure_successful": "The barbershops were changed."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "open": {
+        "name": "Open"
+      },
+      "closing_soon": {
+        "name": "Closing soon"
+      }
+    },
+    "button": {
+      "visited": {
+        "name": "I visited the barber"
+      }
+    },
+    "date": {
+      "last_visit": {
+        "name": "Last visit"
+      }
+    },
+    "sensor": {
+      "wait_time": {
+        "name": "Wait time",
+        "state_attributes": {
+          "shop_id": {
+            "name": "Shop ID"
+          },
+          "shop": {
+            "name": "Shop"
+          },
+          "barber": {
+            "name": "Barber"
+          },
+          "join_url": {
+            "name": "Join the queue"
+          }
+        }
+      },
+      "clients_in_queue": {
+        "name": "In queue",
+        "unit_of_measurement": "customers"
+      },
+      "clients_in_service": {
+        "name": "Being served",
+        "unit_of_measurement": "customers"
+      },
+      "barbers": {
+        "name": "Barbers working",
+        "unit_of_measurement": "barbers"
+      },
+      "queue_state": {
+        "name": "Queue",
+        "state": {
+          "open": "Open",
+          "full": "Full",
+          "closed": "Closed"
+        }
+      },
+      "opens": {
+        "name": "Opens today"
+      },
+      "closes": {
+        "name": "Closes today"
+      },
+      "next_opening": {
+        "name": "Next opening"
+      },
+      "shortest_queue": {
+        "name": "Shortest queue",
+        "state_attributes": {
+          "shop_id": {
+            "name": "Shop ID"
+          },
+          "wait_time": {
+            "name": "Wait time"
+          },
+          "clients_in_queue": {
+            "name": "In queue"
+          },
+          "barber": {
+            "name": "Barber"
+          },
+          "join_url": {
+            "name": "Join the queue"
+          }
+        }
+      },
+      "shortest_wait": {
+        "name": "Shortest wait",
+        "state_attributes": {
+          "shop_id": {
+            "name": "Shop ID"
+          },
+          "shop": {
+            "name": "Shop"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Could not update the M Room queue data: {error}"
+    }
+  }
+}
