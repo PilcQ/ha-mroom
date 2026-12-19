@@ -37,6 +37,7 @@ M Room on ajanvaraukseton parturiketju, jonka jonotilanteen voi katsoa [My M Roo
 - aukeaa ja sulkeutuu tänään
 - **Lyhin jono**: valitsemistasi liikkeistä se, jossa odotus on nyt lyhin
 - **Kävin parturissa** -painike ja **Edellinen käynti** -päivämäärä parturimuistutuksia varten
+- valmis dashboard-kortti, joka tulee integraation mukana
 
 Tiedot päivittyvät minuutin välein, kun jokin valituista liikkeistä on auki tai aukeamassa, ja muulloin vartin välein.
 
@@ -92,13 +93,13 @@ Yhteisessä *M Room* -laitteessa:
 
 <img src="docs/images/mroom-card.png" alt="M Room -kortti: parturit allekkain, odotusajat vihreänä, keltaisena, punaisena ja harmaana" width="380" align="right">
 
-[M Room Card](https://github.com/PilcQ/ha-mroom-card) näyttää liikkeet allekkain. Odotusaika näkyy isolla ja on värikoodattu: vihreä, keltainen, punainen tai harmaa, kun jono on täynnä tai liike on kiinni. Lyhin jono on merkitty, ja Liity jonoon -linkki avaa My M Roomin. Kortti asennetaan Marketplacesta erikseen:
-
-[![Avaa Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=PilcQ&repository=ha-mroom-card&category=plugin)
+**M Room Card** tulee integraation mukana: kun integraatio on asennettu, kortti löytyy kojelaudan **Lisää kortti** -valikosta hakusanalla *M Room*. Erillistä asennusta tai resurssin lisäämistä ei tarvita. Kortti näyttää liikkeet allekkain, ja odotusaika näkyy isolla ja värikoodattuna: vihreä, keltainen, punainen tai harmaa, kun jono on täynnä tai liike on kiinni. Lyhin jono on merkitty, ja Liity jonoon -linkki avaa My M Roomin. Asetukset ja lähdekoodi löytyvät [ha-mroom-card](https://github.com/PilcQ/ha-mroom-card)-reposta.
 
 ```yaml
 type: custom:mroom-card
 ```
+
+Jos kortti ei näy heti integraation asentamisen tai päivittämisen jälkeen, päivitä selain (Ctrl+F5) tai tyhjennä sovelluksen välimuisti.
 
 Ilman korttia toimii myös tavallinen entiteettikortti:
 

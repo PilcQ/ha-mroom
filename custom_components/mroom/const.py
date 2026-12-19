@@ -32,3 +32,5 @@ QUEUE_CLOSED: Final = "closed"
 QUEUE_STATES: Final = [QUEUE_OPEN, QUEUE_FULL, QUEUE_CLOSED]
 
 ATTRIBUTION: Final = "Queue data from M Room (my.mroom.com)"
+
+CARD_URL: Final = "/mroom/mroom-card.js"

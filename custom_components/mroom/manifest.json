@@ -1,15 +1,21 @@
 {
   "domain": "mroom",
   "name": "M Room",
+  "after_dependencies": [
+    "frontend"
+  ],
   "codeowners": [
     "@PilcQ"
   ],
   "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
   "documentation": "https://github.com/PilcQ/ha-mroom",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/PilcQ/ha-mroom/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
