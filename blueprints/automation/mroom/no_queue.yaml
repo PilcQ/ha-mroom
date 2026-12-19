@@ -1,0 +1,135 @@
+blueprint:
+  name: "M Room: Nyt ei ole jonoa"
+  description: >
+    Ilmoittaa, kun parturin odotus on lyhyt ja olet lähellä tai lähdössä töistä.
+    Valitse odotusajaksi Lyhin odotus, niin vertailu tehdään kaikkien valitsemiesi liikkeiden kesken,
+    tai yksittäisen liikkeen Odotusaika. Ilmoitus tulee, kun odotus putoaa rajan alle ja olet jollakin
+    valituista alueista, tai kun lähdet töistä ja odotus on jo lyhyt. Ilmoitusta napauttamalla pääset
+    liittymään jonoon.
+
+    Notifies you when the barber queue is short and you are nearby or leaving work.
+  domain: automation
+  author: PilcQ
+  source_url: https://github.com/PilcQ/ha-mroom/blob/main/blueprints/automation/mroom/no_queue.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    wait_sensor:
+      name: Odotusaika / Wait time
+      description: Lyhin odotus tai yksittäisen liikkeen Odotusaika.
+      selector:
+        entity:
+          filter:
+            - integration: mroom
+              domain: sensor
+              device_class: duration
+    max_wait:
+      name: Odotus enintään / Maximum wait
+      default: 10
+      selector:
+        number:
+          min: 0
+          max: 120
+          unit_of_measurement: min
+    person:
+      name: Henkilö / Person
+      selector:
+        entity:
+          filter:
+            - domain: person
+    near_zones:
+      name: Olen lähellä, kun olen alueella / Nearby zones
+      description: Esimerkiksi Koti. Jätä tyhjäksi, jos haluat ilmoituksen vain töistä lähtiessä.
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: zone
+    work_zone:
+      name: Työpaikan alue / Work zone
+      description: Ilmoitus tulee myös, kun poistut tältä alueelta. Jätä tyhjäksi, jos et tarvitse tätä.
+      default: ""
+      selector:
+        entity:
+          filter:
+            - domain: zone
+    cooldown:
+      name: Uusi ilmoitus aikaisintaan / Quiet time between notifications
+      default: 180
+      selector:
+        number:
+          min: 0
+          max: 1440
+          unit_of_measurement: min
+    notify_device:
+      name: Ilmoitettava laite / Device to notify
+      description: Laitteessa pitää olla Home Assistant -sovellus.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+
+mode: single
+max_exceeded: silent
+
+variables:
+  wait_sensor: !input wait_sensor
+  max_wait: !input max_wait
+  person: !input person
+  near_zones: !input near_zones
+  work_zone: !input work_zone
+  cooldown: !input cooldown
+  wait: "{{ states(wait_sensor) | float(-1) }}"
+  shop: "{{ state_attr(wait_sensor, 'shop') or state_attr(wait_sensor, 'friendly_name') }}"
+  join_url: >-
+    {% set shop_id = state_attr(wait_sensor, 'shop_id') %}
+    {{ state_attr(wait_sensor, 'join_url')
+       or ('https://my.mroom.com/barbershop/' ~ shop_id if shop_id else 'https://my.mroom.com/') }}
+  near: >-
+    {% set zone_names = near_zones | map('state_attr', 'friendly_name') | list %}
+    {% set here = states(person) %}
+    {{ here in zone_names or (here == 'home' and 'zone.home' in near_zones) }}
+
+triggers:
+  - trigger: numeric_state
+    entity_id: !input wait_sensor
+    below: !input max_wait
+    for: "00:02:00"
+    id: short_queue
+  - trigger: state
+    entity_id: !input person
+    to: ~
+    id: moved
+
+conditions:
+  - condition: template
+    value_template: "{{ 0 <= wait < max_wait | float }}"
+  - condition: template
+    value_template: >-
+      {% set last = this.attributes.last_triggered %}
+      {{ last is none or (now() - last).total_seconds() >= cooldown * 60 }}
+  - condition: template
+    value_template: >-
+      {% if trigger.id == 'short_queue' %}
+        {{ trigger.from_state is not none
+           and trigger.from_state.state not in ['unknown', 'unavailable']
+           and near }}
+      {% else %}
+        {% set work_name = state_attr(work_zone, 'friendly_name') if work_zone else none %}
+        {{ trigger.from_state is not none
+           and trigger.to_state is not none
+           and work_name is not none
+           and trigger.from_state.state == work_name
+           and trigger.to_state.state not in [work_name, 'unknown', 'unavailable'] }}
+      {% endif %}
+
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: Nyt ei ole jonoa
+    message: "{{ shop }}: odotus {{ wait | int }} min"
+    data:
+      url: "{{ join_url }}"
+      clickAction: "{{ join_url }}"

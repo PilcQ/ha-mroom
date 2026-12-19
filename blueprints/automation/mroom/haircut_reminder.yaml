@@ -1,0 +1,148 @@
+blueprint:
+  name: "M Room: Parturin aika"
+  description: >
+    Muistuttaa, kun edellisestä parturikäynnistä on kulunut valitsemasi aika ja jono on lyhyt.
+    Ilmoituksessa on Kävin parturissa -painike, joka kuittaa käynnin: Edellinen käynti asetetaan
+    tälle päivälle, ja seuraava muistutus tulee taas valitun ajan päästä. Käynnin voi kuitata myös
+    integraation omalla painikkeella tai asettaa päivämäärän käsin.
+
+    Reminds you when your last haircut was long enough ago and the queue is short.
+    The notification has a button that records the visit.
+  domain: automation
+  author: PilcQ
+  source_url: https://github.com/PilcQ/ha-mroom/blob/main/blueprints/automation/mroom/haircut_reminder.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    last_visit:
+      name: Edellinen käynti / Last visit
+      selector:
+        entity:
+          filter:
+            - integration: mroom
+              domain: date
+    visited_button:
+      name: Kävin parturissa -painike / Visited button
+      selector:
+        entity:
+          filter:
+            - integration: mroom
+              domain: button
+    weeks:
+      name: Muistuta, kun käynnistä on kulunut / Remind after
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 26
+          unit_of_measurement: viikkoa / weeks
+    wait_sensor:
+      name: Odotusaika / Wait time
+      description: Lyhin odotus tai yksittäisen liikkeen Odotusaika.
+      selector:
+        entity:
+          filter:
+            - integration: mroom
+              domain: sensor
+              device_class: duration
+    max_wait:
+      name: Odotus enintään / Maximum wait
+      default: 20
+      selector:
+        number:
+          min: 0
+          max: 180
+          unit_of_measurement: min
+    after:
+      name: Aikaisintaan / Not before
+      default: "09:00:00"
+      selector:
+        time: {}
+    before:
+      name: Viimeistään / Not after
+      default: "19:00:00"
+      selector:
+        time: {}
+    notify_device:
+      name: Ilmoitettava laite / Device to notify
+      description: Laitteessa pitää olla Home Assistant -sovellus.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+
+mode: queued
+max_exceeded: silent
+
+variables:
+  last_visit: !input last_visit
+  visited_button: !input visited_button
+  weeks: !input weeks
+  wait_sensor: !input wait_sensor
+  max_wait: !input max_wait
+  action_id: "MROOM_VISITED_{{ this.entity_id | replace('automation.', '') }}"
+  wait: "{{ states(wait_sensor) | float(-1) }}"
+  days_since: >-
+    {% set d = states(last_visit) | as_datetime(none) %}
+    {{ (now().date() - d.date()).days if d else -1 }}
+  shop: "{{ state_attr(wait_sensor, 'shop') or states('sensor.m_room_shortest_queue') }}"
+  join_url: "{{ state_attr(wait_sensor, 'join_url') or 'https://my.mroom.com/' }}"
+
+triggers:
+  - trigger: numeric_state
+    entity_id: !input wait_sensor
+    below: !input max_wait
+    for: "00:02:00"
+    id: short_queue
+  - trigger: time
+    at: !input after
+    id: daily
+  - trigger: event
+    event_type: mobile_app_notification_action
+    id: visited
+
+conditions:
+  - condition: template
+    value_template: >-
+      {% if trigger.id == 'visited' %}
+        {{ trigger.event.data.action == action_id }}
+      {% else %}
+        {% set last = this.attributes.last_triggered %}
+        {{ (trigger.id != 'short_queue'
+            or (trigger.from_state is not none
+                and trigger.from_state.state not in ['unknown', 'unavailable']))
+           and days_since >= weeks * 7
+           and 0 <= wait < max_wait | float
+           and (last is none or as_local(last).date() != now().date()) }}
+      {% endif %}
+  - condition: or
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.id == 'visited' }}"
+      - condition: time
+        after: !input after
+        before: !input before
+
+actions:
+  - choose:
+      - conditions: "{{ trigger.id == 'visited' }}"
+        sequence:
+          - action: button.press
+            target:
+              entity_id: !input visited_button
+    default:
+      - domain: mobile_app
+        type: notify
+        device_id: !input notify_device
+        title: Parturin aika
+        message: >-
+          Edellisestä käynnistä on {{ days_since }} päivää. {{ shop }}: odotus {{ wait | int }} min.
+        data:
+          url: "{{ join_url }}"
+          clickAction: "{{ join_url }}"
+          actions:
+            - action: "{{ action_id }}"
+              title: Kävin parturissa
+            - action: URI
+              title: Liity jonoon
+              uri: "{{ join_url }}"

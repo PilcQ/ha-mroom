@@ -90,7 +90,17 @@ Yhteisessä *M Room* -laitteessa:
 
 ## Dashboard-kortti
 
-Oma kortti (liikkeet allekkain, odotusaika isolla ja värikoodattuna) tulee erilliseen repoon. Sitä odotellessa toimii tavallinen kortti:
+<img src="docs/images/mroom-card.png" alt="M Room -kortti: parturit allekkain, odotusajat vihreänä, keltaisena, punaisena ja harmaana" width="380" align="right">
+
+[M Room Card](https://github.com/PilcQ/ha-mroom-card) näyttää liikkeet allekkain. Odotusaika näkyy isolla ja on värikoodattu: vihreä, keltainen, punainen tai harmaa, kun jono on täynnä tai liike on kiinni. Lyhin jono on merkitty, ja Liity jonoon -linkki avaa My M Roomin. Kortti asennetaan Marketplacesta erikseen:
+
+[![Avaa Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=PilcQ&repository=ha-mroom-card&category=plugin)
+
+```yaml
+type: custom:mroom-card
+```
+
+Ilman korttia toimii myös tavallinen entiteettikortti:
 
 ```yaml
 type: entities
@@ -98,11 +108,24 @@ title: Parturi
 entities:
   - entity: sensor.m_room_shortest_queue
   - entity: sensor.m_room_shortest_wait
-  - entity: sensor.m_room_riihimaki_keskuskatu_wait_time
-  - entity: sensor.m_room_hyvinkaa_uudenmaankatu_wait_time
   - entity: button.m_room_i_visited_the_barber
   - entity: date.m_room_last_visit
 ```
+
+<br clear="right">
+
+## Valmiit automaatiot (blueprintit)
+
+Tuo pohja napista, valitse **Luo automaatio** ja täytä kentät. Ilmoitus lähetetään puhelimeen, jossa on Home Assistant -sovellus.
+
+| Blueprint | Mitä se tekee | Asetukset | Tuo |
+|---|---|---|---|
+| **Nyt ei ole jonoa** ([tiedosto](blueprints/automation/mroom/no_queue.yaml)) | Ilmoittaa, kun odotus putoaa rajan alle ja olet lähellä, tai kun lähdet töistä ja jono on jo lyhyt. Ilmoitusta napauttamalla pääset liittymään jonoon. | Odotusaika (Lyhin odotus tai yksittäinen liike), raja (oletus 10 min), henkilö, lähellä-alueet (esim. Koti), työpaikan alue, hiljainen aika, laite | [![Tuo blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FPilcQ%2Fha-mroom%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fmroom%2Fno_queue.yaml) |
+| **Parturin aika** ([tiedosto](blueprints/automation/mroom/haircut_reminder.yaml)) | Muistuttaa, kun edellisestä käynnistä on kulunut valittu aika (oletus 5 viikkoa) ja jono on lyhyt. Ilmoituksen **Kävin parturissa** -napilla kuittaat käynnin. | Edellinen käynti, Kävin parturissa -painike, viikot, odotusaika, raja (oletus 20 min), kellonajat, laite | [![Tuo blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FPilcQ%2Fha-mroom%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fmroom%2Fhaircut_reminder.yaml) |
+
+Molemmat pysyvät hiljaa, kun arvo palaa uudelleenkäynnistyksen jälkeen tai on tuntematon. Parturin aika muistuttaa enintään kerran päivässä.
+
+Käyttöönotto: avaa nappi, valitse **Tuo blueprint**, sitten **Asetukset → Automaatiot → Blueprintit → Luo automaatio**, ja täytä kentät. Jos haluat ilmoituksen muualle kuin puhelimeen, muokkaa alla olevaa esimerkkiä.
 
 ## Esimerkkiautomaatio
 
@@ -124,8 +147,6 @@ actions:
         {{ states('sensor.m_room_shortest_queue') }}: odotus
         {{ states('sensor.m_room_shortest_wait') }} min
 ```
-
-Valmiit blueprintit (*Nyt ei ole jonoa* ja *Parturin aika*) tulevat seuraavaan versioon.
 
 ## Tietolähde ja lisenssi
 
