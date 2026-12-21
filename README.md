@@ -25,6 +25,18 @@
 
 > Epävirallinen integraatio. Ei M Roomin tekemä eikä tukema.
 
+> [!TIP]
+> **Sama näkymä puhelimeen ilman Home Assistantia:** [pilcq.github.io/mroom-app/](https://pilcq.github.io/mroom-app/)
+>
+> Ilmainen, ei vaadi sovelluskauppaa eikä kirjautumista. Valitse ensin oma M Room -liikkeesi, niin aloitusnäytön kuvake avaa aina sen. Näin saat sen aloitusnäytölle:
+>
+> - **iPhone ja iPad:** avaa osoite Safarissa, valitse **Jaa** (neliö ja nuoli ylös; uudemmissa
+>   iOS-versioissa valikon **⋯** takana) → **Lisää Koti-valikkoon** → **Lisää**.
+> - **Android:** avaa osoite Chromessa ja valitse **Asenna**, jos sivu ehdottaa sitä. Muuten valikko **⋮** →
+>   **Lisää aloitusnäytölle** → **Asenna**.
+>
+> Lisätietoja: [mroom-app](https://github.com/PilcQ/mroom-app)
+
 ## Mitä integraatio tekee
 
 M Room on ajanvaraukseton parturiketju, jonka jonotilanteen voi katsoa [My M Room](https://my.mroom.com/) -palvelusta kirjautumatta. Integraatio hakee kaikkien liikkeiden tilanteen yhdellä pyynnöllä ja näyttää valitsemasi liikkeet Home Assistantissa:
@@ -180,6 +192,8 @@ Tiedot tulevat samasta julkisesta rajapinnasta, jota [my.mroom.com](https://my.m
 Unofficial integration for M Room barbershops in Finland. Choose one or more shops in the setup. Each shop gets wait time, queue, barbers working, queue state, open, closing soon and today's opening hours. A shared device adds the shortest queue among your shops, an "I visited M Room" button and a "Last visit" date. No account is needed: the data comes from the public endpoint that my.mroom.com uses.
 
 Each shop also has a **Distance** sensor (straight line, in your unit system). By default it is measured from home. In the integration's options you can choose a person or device tracker instead: the distance then follows that location as it moves, and falls back to home whenever the location is not known. The `measured_from` attribute shows which one was used.
+
+**Phone app:** the same queue view without Home Assistant is at [pilcq.github.io/mroom-app/](https://pilcq.github.io/mroom-app/). Pick your shop, then add it to the home screen: on iPhone/iPad open it in Safari, tap **Share** → **Add to Home Screen**; on Android open it in Chrome and tap **Install** (or menu **⋮** → **Add to Home screen**).
 
 While a shop is closed, its wait time is empty and it is left out of the shortest queue, even if the queue already reads open before the doors open: nobody can join it yet, so the figure is only a guess. The card shows a moon instead, or a sunrise with a countdown when the shop opens within the hour.
 
