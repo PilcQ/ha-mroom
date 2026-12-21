@@ -35,12 +35,13 @@ PARALLEL_UPDATES = 0
 
 
 def _wait_time(shop: Shop) -> int | None:
-    """Return the wait only while the queue takes customers.
+    """Return the wait only while the shop is open and its queue takes customers.
 
     When the queue is full or closed the API reports 0, which would read as
-    "no queue".
+    "no queue". Before the doors open the queue can already read open with a
+    wait, but nobody can join it yet, so the figure is only a guess.
     """
-    return shop.wait_time if shop.queue_state == QUEUE_OPEN else None
+    return shop.wait_time if shop.open and shop.queue_state == QUEUE_OPEN else None
 
 
 def _today_hours(shop: Shop, index: int) -> datetime | None:

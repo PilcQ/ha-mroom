@@ -52,11 +52,11 @@ def is_closing_soon(shop: Shop, now: datetime) -> bool:
 
 
 def find_shortest(shops: dict[int, Shop]) -> Shop | None:
-    """Return the shop with the shortest wait among shops taking customers."""
+    """Return the shop with the shortest wait among open shops taking customers."""
     candidates = [
         shop
         for shop in shops.values()
-        if shop.queue_state == QUEUE_OPEN and shop.wait_time is not None
+        if shop.open and shop.queue_state == QUEUE_OPEN and shop.wait_time is not None
     ]
     if not candidates:
         return None
