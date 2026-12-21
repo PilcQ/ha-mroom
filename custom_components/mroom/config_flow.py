@@ -52,6 +52,7 @@ class MroomConfigFlow(ConfigFlow, domain=DOMAIN):
         options = [
             SelectOptionDict(value=str(shop.id), label=shop.title)
             for shop in sorted(self._shops.values(), key=lambda shop: shop.title)
+            if not shop.hidden or str(shop.id) in default
         ]
         return vol.Schema(
             {

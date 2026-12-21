@@ -11,7 +11,7 @@ from typing import Any
 import aiohttp
 from homeassistant.core import HomeAssistant
 
-from .const import API_TIMEOUT, API_URL, SHOP_TIME_ZONE
+from .const import API_TIMEOUT, API_URL, HIDDEN_CITIES, SHOP_TIME_ZONE
 
 WEEKDAYS = (
     "monday",
@@ -63,6 +63,11 @@ class Shop:
         if not self.name or self.name == self.city:
             return self.city or self.name
         return f"{self.city}, {self.name}"
+
+    @property
+    def hidden(self) -> bool:
+        """Return True for M Room's own test shops, which customers never visit."""
+        return self.city.strip().lower() in HIDDEN_CITIES
 
     def hours_on(self, day: date) -> tuple[datetime, datetime] | None:
         """Return the opening and closing time on a date, or None if closed."""

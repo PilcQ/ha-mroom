@@ -65,3 +65,10 @@ def test_parse_odd_values() -> None:
     assert shop.open_times == []
     assert shop.latitude is None
     assert shop.next_opening(datetime(2026, 1, 1, tzinfo=SHOP_TIME_ZONE)) is None
+
+
+def test_hidden_test_shop() -> None:
+    """M Room's own test shop in the city "M Company" is hidden."""
+    shops = parse_shops(json.dumps(load_fixture(MIDDAY)))
+    assert shops[70].hidden
+    assert not shops[72].hidden

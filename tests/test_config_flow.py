@@ -19,6 +19,7 @@ async def test_user_flow(hass: HomeAssistant, mock_api: AiohttpClientMocker) -> 
     )
     assert result["type"] is FlowResultType.FORM
     options = result["data_schema"].schema[CONF_SHOPS].config["options"]
+    # M Room's test shop (city "M Company") is left out.
     assert [option["label"] for option in options] == [
         "Hyvinkää, Uudenmaankatu",
         "Riihimäki, Keskuskatu",
