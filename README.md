@@ -80,7 +80,7 @@ Jokainen liike on oma laitteensa, esimerkiksi *M Room Riihimäki, Keskuskatu*:
 
 | Entiteetti | Esimerkki | Huomio |
 |---|---|---|
-| Odotusaika | 15 min | Tyhjä, kun jono on täynnä tai suljettu. Attribuuteissa parturi ja jonoon liittymisen linkki. |
+| Odotusaika | 15 min | Tyhjä, kun jono on täynnä tai suljettu, ja aina kun liike on kiinni (jono voi näyttää avointa jo ennen avaamista, mutta siihen ei voi vielä liittyä). Attribuuteissa parturi ja jonoon liittymisen linkki. |
 | Jonossa | 2 asiakasta | |
 | Palveltavana | 3 asiakasta | |
 | Partureita töissä | 3 parturia | |
@@ -95,7 +95,7 @@ Yhteisessä *M Room* -laitteessa:
 
 | Entiteetti | Kuvaus |
 |---|---|
-| Lyhin jono | Liike, jossa odotus on nyt lyhin. Mukana vain liikkeet, joiden jono on avoin. |
+| Lyhin jono | Liike, jossa odotus on nyt lyhin. Mukana vain auki olevat liikkeet, joiden jono on avoin. |
 | Lyhin odotus | Lyhimmän jonon odotusaika minuutteina. |
 | Kävin M Roomissa | Painike, joka asettaa Edellisen käynnin tälle päivälle. |
 | Edellinen käynti | Päivämäärä, jonka voi myös asettaa käsin. Säilyy uudelleenkäynnistyksen yli. |
@@ -104,7 +104,7 @@ Yhteisessä *M Room* -laitteessa:
 
 <img src="docs/images/mroom-card.png" alt="M Room -kortti: liikkeet allekkain, odotusajat vihreänä, keltaisena, punaisena ja harmaana" width="380" align="right">
 
-**M Room Card** tulee integraation mukana: kun integraatio on asennettu, kortti löytyy kojelaudan **Lisää kortti** -valikosta hakusanalla *M Room*. Erillistä asennusta tai resurssin lisäämistä ei tarvita. Kortti näyttää liikkeet allekkain, ja odotusaika näkyy isolla ja värikoodattuna: vihreä, keltainen, punainen tai harmaa, kun jono on täynnä tai liike on kiinni. Lähin liike on ylimpänä, ja nimen perässä näkyy etäisyys (järjestyksen voi vaihtaa kortin asetuksista: lyhin odotus ensin tai oma järjestys), ja suljetun liikkeen kohdalla lukee, milloin se aukeaa (esim. *Aukeaa ma 10.00*). Lyhin jono on merkitty, ja Liity jonoon -linkki avaa My M Roomin. Kortin tekstit näkyvät Home Assistant -profiilisi kielellä (suomi tai englanti), ja ajat ja luvut valitsemassasi muodossa. Asetukset ja lähdekoodi löytyvät [ha-mroom-card](https://github.com/PilcQ/ha-mroom-card)-reposta.
+**M Room Card** tulee integraation mukana: kun integraatio on asennettu, kortti löytyy kojelaudan **Lisää kortti** -valikosta hakusanalla *M Room*. Erillistä asennusta tai resurssin lisäämistä ei tarvita. Kortti näyttää liikkeet allekkain, ja odotusaika näkyy isolla ja värikoodattuna: vihreä, keltainen, punainen tai harmaa, kun jono on täynnä tai liike on kiinni. Lähin liike on ylimpänä, ja nimen perässä näkyy etäisyys (järjestyksen voi vaihtaa kortin asetuksista: lyhin odotus ensin tai oma järjestys), ja suljetun liikkeen kohdalla lukee, milloin se aukeaa (esim. *Aukeaa ma 10.00*). Kiinni olevan liikkeen odotusaikaa ei näytetä: sen paikalla on kuu ja teksti *Kiinni*, tai aurinko ja lähtölaskenta (*Aukeaa 25 min päästä*), kun liike aukeaa tunnin sisällä. Lyhin jono on merkitty, ja Liity jonoon -linkki avaa My M Roomin; molemmat vain auki olevilla liikkeillä. Kortin tekstit näkyvät Home Assistant -profiilisi kielellä (suomi tai englanti), ja ajat ja luvut valitsemassasi muodossa. Asetukset ja lähdekoodi löytyvät [ha-mroom-card](https://github.com/PilcQ/ha-mroom-card)-reposta.
 
 ```yaml
 type: custom:mroom-card
@@ -180,6 +180,8 @@ Tiedot tulevat samasta julkisesta rajapinnasta, jota [my.mroom.com](https://my.m
 Unofficial integration for M Room barbershops in Finland. Choose one or more shops in the setup. Each shop gets wait time, queue, barbers working, queue state, open, closing soon and today's opening hours. A shared device adds the shortest queue among your shops, an "I visited M Room" button and a "Last visit" date. No account is needed: the data comes from the public endpoint that my.mroom.com uses.
 
 Each shop also has a **Distance** sensor (straight line, in your unit system). By default it is measured from home. In the integration's options you can choose a person or device tracker instead: the distance then follows that location as it moves, and falls back to home whenever the location is not known. The `measured_from` attribute shows which one was used.
+
+While a shop is closed, its wait time is empty and it is left out of the shortest queue, even if the queue already reads open before the doors open: nobody can join it yet, so the figure is only a guess. The card shows a moon instead, or a sunrise with a countdown when the shop opens within the hour.
 
 ## Kehitys
 

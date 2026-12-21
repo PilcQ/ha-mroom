@@ -19,7 +19,7 @@ from custom_components.mroom.const import (
     UPDATE_INTERVAL_OPEN,
 )
 
-from .conftest import CLOSING, load_fixture
+from .conftest import CLOSING, MIDDAY, load_fixture
 
 R = "m_room_riihimaki_keskuskatu"
 H = "m_room_hyvinkaa_uudenmaankatu"
@@ -141,3 +141,29 @@ async def test_shop_missing(
     assert hass.states.get(f"sensor.{R}_wait_time").state == STATE_UNAVAILABLE
     assert hass.states.get(f"binary_sensor.{R}_open").state == STATE_UNAVAILABLE
     assert hass.states.get(f"sensor.{H}_wait_time").state == "0"
+
+
+async def test_queue_open_before_doors(
+    hass: HomeAssistant,
+    setup_integration: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """Before opening the queue can read open with a wait: hide it until the doors open."""
+    morning = load_fixture(MIDDAY)
+    for shop in morning:
+        if shop["id"] == 97:
+            shop["open"] = False
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(API_URL, text=json.dumps(morning))
+    freezer.move_to("2026-12-19 10:05:00+00:00")
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert hass.states.get(f"sensor.{H}_queue").state == "open"
+    assert hass.states.get(f"binary_sensor.{H}_open").state == "off"
+    assert hass.states.get(f"sensor.{H}_wait_time").state == STATE_UNKNOWN
+    assert hass.states.get(f"sensor.{H}_wait_time").attributes["barber"] is None
+    assert hass.states.get("sensor.m_room_shortest_queue").state == (
+        "Riihimäki, Keskuskatu"
+    )
