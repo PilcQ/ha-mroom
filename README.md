@@ -37,6 +37,8 @@
 >
 > Lisätietoja: [mroom-app](https://github.com/PilcQ/mroom-app)
 
+> 🌐 **Esittely kuvien kanssa:** [mitä integraatio tekee ja miten saat sen käyttöön](https://www.kulppalabs.fi/home-assistant/mroom/) (Kulppa Labs)
+
 ## Mitä integraatio tekee
 
 M Room on ajanvaraukseton parturiketju, jonka jonotilanteen voi katsoa [My M Room](https://my.mroom.com/) -palvelusta kirjautumatta. Integraatio hakee kaikkien liikkeiden tilanteen yhdellä pyynnöllä ja näyttää valitsemasi liikkeet Home Assistantissa:
@@ -207,6 +209,8 @@ pytest
 Testit käyttävät tallennettuja vastauksia, eivätkä ne tee verkkokutsuja.
 
 ## Tuki
+
+Lisää integraatioita ja puhelinsovelluksia: [Kulppa Labs](https://www.kulppalabs.fi/home-assistant/).
 
 Jos löydät virheen tai sinulla on idea, avaa [issue](https://github.com/PilcQ/ha-mroom/issues). Jos integraatio on sinulle hyödyllinen, voit tarjota kahvit:
 
