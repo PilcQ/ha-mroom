@@ -11,7 +11,10 @@ from unittest.mock import patch
 from homeassistant.core import HomeAssistant
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant_custom_component.test_util.aiohttp import (
+    AiohttpClientMocker,
+    AiohttpClientMockResponse,
+)
 
 from custom_components.mroom import api
 from custom_components.mroom.const import API_URL, CONF_SHOPS, DOMAIN
@@ -42,6 +45,17 @@ def frozen_time(freezer) -> None:
 async def helsinki_time_zone(hass: HomeAssistant) -> None:
     """Use the Finnish time zone."""
     await hass.config.async_set_time_zone("Europe/Helsinki")
+
+
+@pytest.fixture(autouse=True)
+def no_decoding_in_event_loop(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fail if a response is decoded in the event loop."""
+
+    async def fail(*args: Any, **kwargs: Any) -> None:
+        raise AssertionError("Read bytes and decode them in the executor")
+
+    monkeypatch.setattr(AiohttpClientMockResponse, "text", fail)
+    monkeypatch.setattr(AiohttpClientMockResponse, "json", fail)
 
 
 @pytest.fixture(autouse=True)
