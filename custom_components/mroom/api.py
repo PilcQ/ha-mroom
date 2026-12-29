@@ -154,10 +154,10 @@ def parse_shop(raw: dict[str, Any]) -> Shop:
     )
 
 
-def parse_shops(text: str) -> dict[int, Shop]:
-    """Parse the whole API response. Runs in the executor."""
+def parse_shops(body: bytes | str) -> dict[int, Shop]:
+    """Decode and parse the whole API response. Runs in the executor."""
     try:
-        data = json.loads(text)
+        data = json.loads(body)
     except ValueError as err:
         raise MroomError("The response is not JSON") from err
     if not isinstance(data, list):
@@ -188,9 +188,9 @@ class MroomApi:
                     API_URL, headers={"Accept": "application/json"}
                 )
                 response.raise_for_status()
-                text = await response.text()
+                body = await response.read()
         except TimeoutError as err:
             raise MroomError("Timed out") from err
         except aiohttp.ClientError as err:
             raise MroomError(f"Request failed: {type(err).__name__}") from err
-        return await self._hass.async_add_executor_job(parse_shops, text)
+        return await self._hass.async_add_executor_job(parse_shops, body)
