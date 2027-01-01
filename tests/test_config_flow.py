@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -10,6 +12,8 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.mroom.const import API_URL, CONF_SHOPS, DOMAIN
+
+from .conftest import MIDDAY, load_fixture
 
 
 async def test_user_flow(hass: HomeAssistant, mock_api: AiohttpClientMocker) -> None:
@@ -109,3 +113,25 @@ async def test_reconfigure(
     assert identifiers == {entry.entry_id, "97", "9"}
     assert entity_registry.async_get_entity_id("sensor", DOMAIN, "72_wait_time") is None
     assert hass.states.get("sensor.m_room_tampere_hervanta_wait_time")
+
+
+async def test_reconfigure_keeps_a_shop_missing_from_the_response(
+    hass: HomeAssistant,
+    setup_integration: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+) -> None:
+    """A chosen shop that the API leaves out does not block the form."""
+    entry = setup_integration
+    aioclient_mock.clear_requests()
+    shops = [shop for shop in load_fixture(MIDDAY) if int(shop["id"]) != 72]
+    aioclient_mock.get(API_URL, text=json.dumps(shops))
+    result = await entry.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_SHOPS: ["72", "97"]}
+    )
+    await hass.async_block_till_done()
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data[CONF_SHOPS] == {
+        "72": "Riihimäki, Keskuskatu",
+        "97": "Hyvinkää, Uudenmaankatu",
+    }

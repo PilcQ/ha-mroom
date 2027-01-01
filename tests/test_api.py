@@ -67,6 +67,22 @@ def test_parse_odd_values() -> None:
     assert shop.next_opening(datetime(2026, 1, 1, tzinfo=SHOP_TIME_ZONE)) is None
 
 
+@pytest.mark.parametrize(
+    "broken",
+    [
+        {"queue_info": ["x"]},
+        {"service_time_estimates": 5},
+        {"shortest_queue": {"barber": "Name"}},
+        {"location": "x"},
+        {"open_times": 1},
+    ],
+)
+def test_one_broken_shop_does_not_stop_the_others(broken: dict) -> None:
+    """A shop in an unexpected format is skipped."""
+    raw = [{"id": 1, "name": "Broken", **broken}, {"id": 2, "name": "Fine"}]
+    assert list(parse_shops(json.dumps(raw))) == [2]
+
+
 def test_hidden_test_shop() -> None:
     """M Room's own test shop in the city "M Company" is hidden."""
     shops = parse_shops(json.dumps(load_fixture(MIDDAY)))

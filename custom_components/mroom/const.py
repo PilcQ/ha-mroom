@@ -14,6 +14,9 @@ DEFAULT_DISTANCE_FROM: Final = "zone.home"
 
 API_URL: Final = "https://mcloud-backend-suomi.mroompos.com/pobs/"
 API_TIMEOUT: Final = 20
+# While Home Assistant starts it waits for the first fetch, so give up sooner then.
+# The setup is retried in the background.
+STARTUP_TIMEOUT: Final = 10
 JOIN_URL: Final = "https://my.mroom.com/barbershop/{shop_id}"
 # M Room's own test shops (city "M Company") are not real shops: leave them out of the list.
 HIDDEN_CITIES: Final = frozenset({"m company"})
