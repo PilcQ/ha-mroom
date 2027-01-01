@@ -32,6 +32,8 @@ class MroomConfigFlow(ConfigFlow, domain=DOMAIN):
     def __init__(self) -> None:
         """Initialize the flow."""
         self._shops: dict[int, Shop] = {}
+        # Shops of the existing entry, kept even if the response lacks them.
+        self._stored: dict[str, str] = {}
 
     async def _async_load_shops(self) -> str | None:
         """Fetch the shop list. Return an error key on failure."""
@@ -54,6 +56,11 @@ class MroomConfigFlow(ConfigFlow, domain=DOMAIN):
             for shop in sorted(self._shops.values(), key=lambda shop: shop.title)
             if not shop.hidden or str(shop.id) in default
         ]
+        options += [
+            SelectOptionDict(value=shop_id, label=title)
+            for shop_id, title in self._stored.items()
+            if int(shop_id) not in self._shops
+        ]
         return vol.Schema(
             {
                 vol.Required(CONF_SHOPS, default=default): SelectSelector(
@@ -68,11 +75,12 @@ class MroomConfigFlow(ConfigFlow, domain=DOMAIN):
 
     def _data(self, chosen: list[str]) -> dict[str, Any]:
         """Store the chosen ids with their names, which name the devices."""
+        titles = self._stored | {
+            str(shop.id): shop.title for shop in self._shops.values()
+        }
         return {
             CONF_SHOPS: {
-                shop_id: self._shops[int(shop_id)].title
-                for shop_id in chosen
-                if int(shop_id) in self._shops
+                shop_id: titles[shop_id] for shop_id in chosen if shop_id in titles
             }
         }
 
@@ -106,8 +114,9 @@ class MroomConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Change the chosen shops. Kept shops keep their entities."""
         entry = self._get_reconfigure_entry()
+        self._stored = dict(entry.data.get(CONF_SHOPS, {}))
         result = await self._async_step_choose(
-            "reconfigure", user_input, list(entry.data.get(CONF_SHOPS, {}))
+            "reconfigure", user_input, list(self._stored)
         )
         if "type" in result:
             return result

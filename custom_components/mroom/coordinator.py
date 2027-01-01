@@ -7,18 +7,20 @@ from datetime import datetime
 import logging
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
+from homeassistant.core import CoreState, HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
 from .api import MroomApi, MroomError, Shop
 from .const import (
+    API_TIMEOUT,
     CLOSING_SOON,
     CONF_SHOPS,
     DOMAIN,
     OPENING_SOON,
     QUEUE_OPEN,
     SHOP_TIME_ZONE,
+    STARTUP_TIMEOUT,
     UPDATE_INTERVAL_CLOSED,
     UPDATE_INTERVAL_OPEN,
 )
@@ -96,7 +98,9 @@ class MroomCoordinator(DataUpdateCoordinator[MroomData]):
     async def _async_update_data(self) -> MroomData:
         """Fetch the queue data."""
         try:
-            all_shops = await self.api.async_get_shops()
+            all_shops = await self.api.async_get_shops(
+                API_TIMEOUT if self.hass.state is CoreState.running else STARTUP_TIMEOUT
+            )
         except MroomError as err:
             raise UpdateFailed(
                 translation_domain=DOMAIN,

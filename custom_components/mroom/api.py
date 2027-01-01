@@ -6,12 +6,15 @@ import asyncio
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 import json
+import logging
 from typing import Any
 
 import aiohttp
 from homeassistant.core import HomeAssistant
 
 from .const import API_TIMEOUT, API_URL, HIDDEN_CITIES, SHOP_TIME_ZONE
+
+_LOGGER = logging.getLogger(__name__)
 
 WEEKDAYS = (
     "monday",
@@ -165,7 +168,12 @@ def parse_shops(body: bytes | str) -> dict[int, Shop]:
     shops: dict[int, Shop] = {}
     for raw in data:
         if isinstance(raw, dict) and _int(raw.get("id")) is not None:
-            shop = parse_shop(raw)
+            try:
+                shop = parse_shop(raw)
+            except (AttributeError, TypeError, ValueError) as err:
+                # One broken shop must not stop the others from updating.
+                _LOGGER.debug("Skipped a shop: %s", type(err).__name__)
+                continue
             shops[shop.id] = shop
     if not shops:
         raise MroomError("The response has no shops")
@@ -180,10 +188,10 @@ class MroomApi:
         self._hass = hass
         self._session = session
 
-    async def async_get_shops(self) -> dict[int, Shop]:
-        """Return every shop by its id."""
+    async def async_get_shops(self, timeout: float = API_TIMEOUT) -> dict[int, Shop]:
+        """Return every shop by its id, or raise MroomError within the timeout."""
         try:
-            async with asyncio.timeout(API_TIMEOUT):
+            async with asyncio.timeout(timeout):
                 response = await self._session.get(
                     API_URL, headers={"Accept": "application/json"}
                 )
