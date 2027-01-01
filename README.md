@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/PilcQ/ha-mroom/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/PilcQ/ha-mroom/validate.yml?branch=main&label=Validate&logo=github" alt="Validate"></a>
   <a href="https://github.com/PilcQ/ha-mroom/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/PilcQ/ha-mroom/tests.yml?branch=main&label=Tests&logo=pytest" alt="Tests"></a>
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=PilcQ&repository=ha-mroom&category=integration"><img src="https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg?logo=home-assistant" alt="Marketplace"></a>
+  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=PilcQ&repository=ha-mroom&category=integration"><img src="https://img.shields.io/badge/Marketplace-Default-41BDF5.svg?logo=home-assistant" alt="Marketplace"></a>
   <a href="https://github.com/PilcQ/ha-mroom/releases"><img src="https://img.shields.io/github/v/release/PilcQ/ha-mroom?include_prereleases&label=release" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/PilcQ/ha-mroom" alt="License"></a>
   <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home%20Assistant-2025.2%2B-41BDF5?logo=home-assistant" alt="Home Assistant"></a>
@@ -60,10 +60,12 @@ Tiedot päivittyvät minuutin välein, kun jokin valituista liikkeistä on auki 
 
 ### Marketplace (suositeltu)
 
-[![Avaa Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=PilcQ&repository=ha-mroom&category=integration)
+[![Avaa Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=PilcQ&repository=ha-mroom&category=integration)
 
-1. Avaa yllä oleva linkki tai mene **Asetukset → Marketplace** ja lisää `https://github.com/PilcQ/ha-mroom` omaksi repoksi (tyyppi: Integraatio).
+1. Mene **Asetukset → Marketplace** ja hae nimellä **M Room**, tai avaa integraatio suoraan yllä olevasta napista.
 2. Asenna **M Room** ja käynnistä Home Assistant uudelleen.
+
+**Jos haku ei löydä integraatiota**, lisää se omana repona: **Asetukset → Marketplace → ⋮ → Omat repositoriot** (*Custom repositories*), osoite `https://github.com/PilcQ/ha-mroom` ja tyyppi Integraatio. Asenna se sitten samalla tavalla.
 
 ### Käsin
 
